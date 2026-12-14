@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cristiangguasch/heyfonts-mcp",
+  "title": "Hey Fonts",
+  "description": "Search 25,000+ free fonts and check what each license allows, from your AI assistant.",
+  "websiteUrl": "https://www.heyfonts.com/docs/#mcp",
+  "repository": {
+    "url": "https://github.com/cristiangguasch/heyfonts-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.heyfonts.com/mcp"
+    }
+  ]
+}
