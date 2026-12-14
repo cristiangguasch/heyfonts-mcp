@@ -1,0 +1,207 @@
+{
+  "tools": [
+    {
+      "name": "search_fonts",
+      "title": "Search free fonts",
+      "description": "Search 25,510 free fonts. Filters combine. Each result says whether commercial use is allowed (read from the license file in the download) and links to its font page. Use get_font for one font's full facts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words in the font or designer name, e.g. \"retro\" or \"brush\"",
+            "maxLength": 80
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "serif",
+              "sans-serif",
+              "slab-serif",
+              "script",
+              "display",
+              "handwritten"
+            ]
+          },
+          "commercial": {
+            "type": "boolean",
+            "description": "Only fonts whose license allows commercial use: logos, products for sale, client work, ads"
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "ofl",
+              "apache",
+              "public-domain",
+              "creative-commons",
+              "creative-commons-nc",
+              "free-commercial",
+              "personal-only"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "cyrillic",
+              "czech",
+              "dutch",
+              "french",
+              "german",
+              "greek",
+              "hungarian",
+              "italian",
+              "polish",
+              "portuguese",
+              "romanian",
+              "russian",
+              "spanish",
+              "swedish",
+              "turkish",
+              "ukrainian",
+              "vietnamese"
+            ],
+            "description": "Only fonts that support this language or script"
+          },
+          "feature": {
+            "type": "string",
+            "enum": [
+              "swashes",
+              "ligatures",
+              "stylistic-sets",
+              "variable",
+              "color",
+              "monospace"
+            ]
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "popular",
+              "trending"
+            ],
+            "description": "popular: the 100 most downloaded of all time; trending: the 100 most downloaded in the last 7 days"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Results per page (default 10)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Search free fonts"
+      }
+    },
+    {
+      "name": "get_font",
+      "title": "Get a font",
+      "description": "Everything about one font: what its license allows (personal, logo, products for sale, social and ads, client work), styles, formats, characters, languages, OpenType features, and similar fonts, including similar ones free for commercial use.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "The font’s slug, from search_fonts (e.g. \"zayttan-font\")",
+            "pattern": "^[A-Za-z0-9-]+$"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Get a font"
+      }
+    },
+    {
+      "name": "list_filters",
+      "title": "List search filters",
+      "description": "The categories, licenses, languages and features search_fonts accepts, with how many fonts have each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "List search filters"
+      }
+    },
+    {
+      "name": "get_download_link",
+      "title": "Get a font’s download link",
+      "description": "The font page and download page for a font, with its license in one line. Give the user these links: the files are only downloaded from Hey Fonts, after the user has seen the license.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "The font’s slug, from search_fonts (e.g. \"zayttan-font\")",
+            "pattern": "^[A-Za-z0-9-]+$"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Get a font’s download link"
+      }
+    },
+    {
+      "name": "compare_licenses",
+      "title": "Compare fonts’ licenses",
+      "description": "For up to 10 fonts, what each license allows, side by side: personal use, logo, products for sale, social and ads, client work.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slugs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The font’s slug, from search_fonts (e.g. \"zayttan-font\")",
+              "pattern": "^[A-Za-z0-9-]+$"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "slugs"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Compare fonts’ licenses"
+      }
+    }
+  ]
+}

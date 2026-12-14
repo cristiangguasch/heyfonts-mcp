@@ -1,0 +1,468 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Hey Fonts API",
+        "version": "1.0",
+        "description": "Read-only facts about free fonts on Hey Fonts: what each license allows (read from the license file in the download), characters, languages and features. No key needed; up to 60 requests a minute. Fonts are not served here: link people to \"url\" or \"download_page\". No bulk downloading, mirroring or model training.",
+        "contact": {
+            "email": "hello@heyfonts.com",
+            "url": "https://www.heyfonts.com/api/"
+        }
+    },
+    "servers": [
+        {
+            "url": "https://www.heyfonts.com"
+        }
+    ],
+    "paths": {
+        "/api/fonts": {
+            "get": {
+                "operationId": "searchFonts",
+                "summary": "Find fonts by name, category, license, language or feature",
+                "description": "Returns fonts with their commercial-use answer and links to the font page and download page. Filters combine (AND).",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "description": "Words in the font or designer name",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 80
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "required": false,
+                        "description": "Category",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "serif",
+                                "sans-serif",
+                                "slab-serif",
+                                "script",
+                                "display",
+                                "handwritten"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "commercial",
+                        "in": "query",
+                        "required": false,
+                        "description": "Only fonts whose license allows commercial use",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "1"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "license",
+                        "in": "query",
+                        "required": false,
+                        "description": "License kind",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ofl",
+                                "apache",
+                                "public-domain",
+                                "creative-commons",
+                                "creative-commons-nc",
+                                "free-commercial",
+                                "personal-only"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "language",
+                        "in": "query",
+                        "required": false,
+                        "description": "Supports this language or script",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "cyrillic",
+                                "czech",
+                                "dutch",
+                                "french",
+                                "german",
+                                "greek",
+                                "hungarian",
+                                "italian",
+                                "polish",
+                                "portuguese",
+                                "romanian",
+                                "russian",
+                                "spanish",
+                                "swedish",
+                                "turkish",
+                                "ukrainian",
+                                "vietnamese"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "feature",
+                        "in": "query",
+                        "required": false,
+                        "description": "Has this feature",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "swashes",
+                                "ligatures",
+                                "stylistic-sets",
+                                "variable",
+                                "color",
+                                "monospace"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "description": "newest (default), popular (the 100 most downloaded of all time) or trending (the 100 most downloaded in the last 7 days)",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "newest",
+                                "popular",
+                                "trending"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "description": "Page number",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "description": "Results per page",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 50,
+                            "default": 24
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Fonts",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FontList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/fonts/{slug}": {
+            "get": {
+                "operationId": "getFont",
+                "summary": "One font: license answer, what\u2019s included, variants and similar fonts",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The font\u2019s slug, from search results"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The font",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Font"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/filters": {
+            "get": {
+                "operationId": "listFilters",
+                "summary": "The values each filter accepts, with font counts",
+                "responses": {
+                    "200": {
+                        "description": "Filters",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "FontSummary": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "category": {
+                        "type": "string"
+                    },
+                    "designer": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "commercial_use": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "true: allowed; false: personal use only; null: the download states no license"
+                    },
+                    "license": {
+                        "type": "string"
+                    },
+                    "published": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "downloads": {
+                        "type": "integer"
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "The font page: show this to people"
+                    },
+                    "download_page": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "Where people download the ZIP"
+                    },
+                    "preview_image": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uri"
+                    },
+                    "api": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                }
+            },
+            "FontList": {
+                "type": "object",
+                "properties": {
+                    "total": {
+                        "type": "integer"
+                    },
+                    "page": {
+                        "type": "integer"
+                    },
+                    "per_page": {
+                        "type": "integer"
+                    },
+                    "next": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "prev": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "fonts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FontSummary"
+                        }
+                    }
+                }
+            },
+            "Font": {
+                "type": "object",
+                "description": "Every fact on the font page. Fields with no data are left out.",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "summary": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "download_page": {
+                        "type": "string"
+                    },
+                    "markdown": {
+                        "type": "string"
+                    },
+                    "category": {
+                        "type": "object"
+                    },
+                    "designer": {
+                        "type": "object"
+                    },
+                    "license": {
+                        "type": "object",
+                        "properties": {
+                            "commercial_use": {
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "answer": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "summary": {
+                                "type": "string"
+                            },
+                            "uses": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object"
+                                }
+                            },
+                            "details": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "published": {
+                        "type": "string"
+                    },
+                    "downloads": {
+                        "type": "integer"
+                    },
+                    "file": {
+                        "type": "object"
+                    },
+                    "includes": {
+                        "type": "object"
+                    },
+                    "variants": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "similar": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "similar_commercial_ok": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    }
+                }
+            },
+            "Error": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "object",
+                        "properties": {
+                            "code": {
+                                "type": "string"
+                            },
+                            "message": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
