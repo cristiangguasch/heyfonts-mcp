@@ -80,7 +80,7 @@ curl -s -X POST https://www.heyfonts.com/mcp \
 
 ## Tools
 
-All tools are read-only. Full input schemas are in [`mcp-tools.json`](mcp-tools.json).
+All tools are read-only: nothing is written or sent on anyone's behalf. Full input schemas are in [`mcp-tools.json`](mcp-tools.json).
 
 | Tool | What it does | Arguments |
 | --- | --- | --- |
@@ -89,6 +89,17 @@ All tools are read-only. Full input schemas are in [`mcp-tools.json`](mcp-tools.
 | `list_filters` | Every category, license, language and feature `search_fonts` accepts, with how many fonts have each. | none |
 | `get_download_link` | The font page and download page, with the license in one line. The assistant links you there; it never downloads files. | `slug` |
 | `compare_licenses` | Up to 10 fonts side by side: personal use, logo, products for sale, social and ads, client work. | `slugs` (1–10) |
+| `submit_font` | Prepares a request to add a free font. Returns a prefilled GitHub issue form link. | `font_name`, `designer`, `download_url` (required); `category`, `license`, `commercial_url`, `notes` |
+| `request_takedown` | Prepares a request from a designer, foundry or their agent to remove fonts. Returns a prefilled GitHub issue form link. | `fonts` (1–20 slugs or font page URLs), `designer`, `proof_url` (required); `relationship`, `reason`, `details` |
+
+### Submissions and takedowns
+
+Font submissions and takedown requests are handled in public in [cristiangguasch/heyfonts-requests](https://github.com/cristiangguasch/heyfonts-requests). `submit_font` and `request_takedown` don't create anything: they check the input (a takedown's fonts must be on Hey Fonts) and return `issue_form_url`, a link to the [submit](https://github.com/cristiangguasch/heyfonts-requests/issues/new?template=submit-font.yml) or [takedown](https://github.com/cristiangguasch/heyfonts-requests/issues/new?template=takedown.yml) issue form with its fields filled in. The person opens it, checks it, ticks the rights statement and presses **Create** on GitHub. Without a GitHub account they can email hello@heyfonts.com instead.
+
+- Submissions are reviewed within 48 hours; the issue closes with a link to the live font page.
+- Takedowns are usually done within 1–3 business days; the issue closes with the `removed` label.
+- Takedown issues are public. Formal or private DMCA notices go by email: see [heyfonts.com/dmca](https://www.heyfonts.com/dmca).
+- `relationship`: `designer`, `foundry`, `authorized`. `reason`: `no-permission`, `license-changed`, `no-longer-distributed`, `misattributed`, `other`.
 
 ### Filter values
 
