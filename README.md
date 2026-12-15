@@ -1,4 +1,4 @@
-# HeyFonts.com MCP server
+# HeyFonts.com MCP server for Fonts (searching, licensing & downloading)
 
 Search 25,000+ free fonts and check what each license allows, right from your AI assistant.
 
