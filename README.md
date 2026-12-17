@@ -1,4 +1,6 @@
 # HeyFonts.com MCP server for Fonts (searching, licensing & downloading)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cristiangguasch-heyfonts-mcp-92344ae9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cristiangguasch-heyfonts-mcp-92344ae9)
+
 
 Search 25,000+ free fonts and check what each license allows, right from your AI assistant.
 
